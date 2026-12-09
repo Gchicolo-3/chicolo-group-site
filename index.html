@@ -387,13 +387,33 @@ footer{background:#060606;padding:56px 72px 32px}
 .family-banner{position:relative;aspect-ratio:3/2;overflow:hidden;background:#111}
 .family-banner picture{display:block;height:100%}
 .family-banner img{width:100%;height:100%;object-fit:cover;object-position:center 20%;display:block}
-.family-banner-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.78) 0%,rgba(0,0,0,.16) 46%,transparent 70%);pointer-events:none}
-.family-banner-cap{position:absolute;left:56px;right:56px;bottom:32px}
-.family-banner-cap p{font-family:'Playfair Display',serif;font-size:clamp(1.35rem,2.4vw,2rem);font-style:italic;font-weight:400;color:var(--white);line-height:1.4;max-width:640px}
+.family-caption{background:#0a0a0a;padding:28px 72px 8px}
+.family-caption p{font-family:'Playfair Display',serif;font-size:clamp(1.35rem,2.4vw,2rem);font-style:italic;font-weight:400;color:#fff;line-height:1.4;max-width:720px}
 @media(min-width:900px){
   .family-banner{aspect-ratio:2/1}
   .family-banner img{object-position:center top}
 }
+.years{padding:64px 72px 28px;background:#fff}
+.years-ey{margin-bottom:8px}
+.years-strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:4px;padding-bottom:8px;-webkit-overflow-scrolling:touch}
+.years-strip::-webkit-scrollbar{height:0}
+.years-item{flex:0 0 78%;scroll-snap-align:start;border:0;padding:0;background:#f4f1eb;cursor:zoom-in;display:block}
+.years-item picture{display:block;width:100%;height:100%}
+.years-item img{width:100%;height:320px;object-fit:cover;object-position:center 18%;display:block}
+.years-item.small{flex-basis:220px;display:flex;align-items:center;justify-content:center}
+.years-item.small img{width:auto;height:auto;max-width:200px;max-height:200px;object-fit:contain}
+@media(min-width:900px){
+  .years-strip{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;overflow:visible;scroll-snap-type:none}
+  .years-item{flex:none;min-height:0}
+  .years-item img{height:230px}
+  .years-item.small{min-height:230px}
+  .years-item.small picture{width:auto;height:auto}
+  .years-item.small img{width:auto;height:auto;max-width:180px;max-height:180px;object-fit:contain}
+}
+#years-lightbox{border:none;padding:0;background:transparent;max-width:min(920px,94vw)}
+#years-lightbox::backdrop{background:rgba(0,0,0,.86)}
+#years-lightbox img{display:block;max-width:min(920px,94vw);max-height:88vh;width:auto;height:auto}
+.years-close{position:fixed;top:16px;right:16px;z-index:3;background:#fff;border:0;width:40px;height:40px;font-size:1.4rem;cursor:pointer;line-height:1}
 .polaroid{display:block;width:min(360px,100%);margin:22px 0 8px;background:#f4f1eb;padding:10px 10px 26px;box-shadow:0 14px 32px rgba(0,0,0,.16);transform:rotate(-1.2deg)}
 .polaroid img{display:block;width:100%;height:auto}
 .meet-photo{margin:0 0 22px;max-width:320px;border:1px solid rgba(201,183,156,.4)}
@@ -445,6 +465,7 @@ footer{background:#060606;padding:56px 72px 32px}
   .val-ov{background:linear-gradient(to bottom,transparent 40%,var(--white) 100%)!important}
   #contact{gap:40px}
   .map-wrap iframe{height:300px}
+  .years{padding:48px 20px 16px}
 }
 @media(max-width:600px){
   .svc-grid{grid-template-columns:1fr}
@@ -452,7 +473,8 @@ footer{background:#060606;padding:56px 72px 32px}
   .pg{grid-template-columns:1fr;gap:24px}
   .about-hero{height:78vh;min-height:560px}
   .about-hero img{object-position:72% 28%}
-  .family-banner-cap{left:20px;right:20px;bottom:18px}
+  .years{padding:40px 20px 12px}
+  .family-caption{padding:22px 20px 4px}
 }
 </style>
 </head>
@@ -644,7 +666,10 @@ footer{background:#060606;padding:56px 72px 32px}
   </div>
 
   <div class="doc-ch">
-    <div class="doc-img"><img src="images/story-chapter-1.webp" alt="George and Christine Chicolo dressed up on a terrace with the New York City skyline at night" width="768" height="1024" loading="lazy" decoding="async"/><div class="doc-img-ov"></div></div>
+    <div class="doc-img doc-portrait"><picture>
+      <source type="image/webp" srcset="images/wedding-night-800.webp 800w, images/wedding-night-1400.webp 1400w" sizes="(min-width:960px) 50vw, 100vw"/>
+      <img src="images/wedding-night-1400.jpg" srcset="images/wedding-night-800.jpg 800w, images/wedding-night-1400.jpg 1400w" sizes="(min-width:960px) 50vw, 100vw" alt="George and Christine Chicolo on their wedding night, with the New York skyline behind them" width="1400" height="2100" loading="lazy" decoding="async" style="object-position:center 42%"/>
+    </picture><div class="doc-img-ov"></div></div>
     <div class="doc-c">
       <div class="doc-num">01</div>
       <div class="doc-ct">Chapter One &nbsp;&middot;&nbsp; Staten Island</div>
@@ -688,7 +713,10 @@ footer{background:#060606;padding:56px 72px 32px}
   </div>
 
   <div class="doc-ch flip">
-    <div class="doc-img"><img src="images/story-chapter-4.webp" alt="George and Christine Chicolo standing beside a decorated Christmas tree" width="1400" height="1866" loading="lazy" decoding="async" style="object-position:center 15%"/><div class="doc-img-ov"></div></div>
+    <div class="doc-img doc-portrait"><picture>
+      <source type="image/webp" srcset="images/christmas-home-800.webp 800w, images/christmas-home-1400.webp 1400w" sizes="(min-width:960px) 50vw, 100vw"/>
+      <img src="images/christmas-home-1400.jpg" srcset="images/christmas-home-800.jpg 800w, images/christmas-home-1400.jpg 1400w" sizes="(min-width:960px) 50vw, 100vw" alt="George and Christine Chicolo at Christmas in their home" width="1400" height="1866" loading="lazy" decoding="async" style="object-position:center 30%"/>
+    </picture><div class="doc-img-ov"></div></div>
     <div class="doc-c">
       <div class="doc-num">04</div>
       <div class="doc-ct">Chapter Four &nbsp;&middot;&nbsp; Home</div>
@@ -714,15 +742,35 @@ footer{background:#060606;padding:56px 72px 32px}
     </div>
   </div>
 
+  <div class="years" id="years">
+    <div class="ey years-ey">Our Story</div>
+    <h2 class="dh" style="font-size:clamp(1.8rem,3vw,2.6rem)">Through the <em>years.</em></h2>
+    <div class="years-strip" role="list">
+      <button type="button" class="years-item small" data-src="images/years-01-bar.jpg" role="listitem"><picture><source type="image/webp" srcset="images/years-01-bar.webp"/><img src="images/years-01-bar.jpg" alt="George and Christine Chicolo at a bar, an early photo" width="474" height="444" loading="lazy" decoding="async"/></picture></button>
+      <button type="button" class="years-item" data-src="images/years-04-dinner.jpg" role="listitem"><picture><source type="image/webp" srcset="images/years-04-dinner.webp"/><img src="images/years-04-dinner.jpg" alt="George and Christine Chicolo at a restaurant" width="800" height="1066" loading="lazy" decoding="async"/></picture></button>
+      <button type="button" class="years-item" data-src="images/years-05-party.jpg" role="listitem"><picture><source type="image/webp" srcset="images/years-05-party.webp"/><img src="images/years-05-party.jpg" alt="George and Christine Chicolo in front of a Future Mr and Mrs sign" width="800" height="600" loading="lazy" decoding="async"/></picture></button>
+      <button type="button" class="years-item" data-src="images/years-07-wedding-river.jpg" role="listitem"><picture><source type="image/webp" srcset="images/years-07-wedding-river.webp"/><img src="images/years-07-wedding-river.jpg" alt="George and Christine Chicolo on their wedding day, with the Manhattan skyline across the water" width="800" height="1200" loading="lazy" decoding="async"/></picture></button>
+      <button type="button" class="years-item" data-src="images/years-08-limo.jpg" role="listitem"><picture><source type="image/webp" srcset="images/years-08-limo.webp"/><img src="images/years-08-limo.jpg" alt="George and Christine Chicolo in a limo on their wedding day" width="800" height="1066" loading="lazy" decoding="async"/></picture></button>
+      <button type="button" class="years-item" data-src="images/years-09-beach.jpg" role="listitem"><picture><source type="image/webp" srcset="images/years-09-beach.webp"/><img src="images/years-09-beach.jpg" alt="George and Christine Chicolo on a beach" width="800" height="600" loading="lazy" decoding="async"/></picture></button>
+      <button type="button" class="years-item" data-src="images/years-11-castle.jpg" role="listitem"><picture><source type="image/webp" srcset="images/years-11-castle.webp"/><img src="images/years-11-castle.jpg" alt="George and Christine Chicolo in front of a castle at night" width="800" height="1200" loading="lazy" decoding="async"/></picture></button>
+      <button type="button" class="years-item" data-src="images/years-15-sunset.jpg" role="listitem"><picture><source type="image/webp" srcset="images/years-15-sunset.webp"/><img src="images/years-15-sunset.jpg" alt="George and Christine Chicolo on a beach at sunset" width="800" height="600" loading="lazy" decoding="async"/></picture></button>
+      <button type="button" class="years-item" data-src="images/years-13-skyline.jpg" role="listitem"><picture><source type="image/webp" srcset="images/years-13-skyline.webp"/><img src="images/years-13-skyline.jpg" alt="George and Christine Chicolo dressed up at night, with a city skyline and the moon" width="800" height="1066" loading="lazy" decoding="async"/></picture></button>
+      <button type="button" class="years-item" data-src="images/years-02-black-tie.jpg" role="listitem"><picture><source type="image/webp" srcset="images/years-02-black-tie.webp"/><img src="images/years-02-black-tie.jpg" alt="George and Christine Chicolo dressed for a black-tie event" width="800" height="1730" loading="lazy" decoding="async"/></picture></button>
+    </div>
+  </div>
+  <dialog id="years-lightbox" aria-label="Photo">
+    <button type="button" class="years-close" id="years-close" aria-label="Close">&times;</button>
+    <img id="years-lightbox-img" alt=""/>
+  </dialog>
+
   <div class="family-banner">
     <picture>
       <source type="image/webp" srcset="images/family-portrait-800.webp 800w, images/family-portrait-1600.webp 1600w" sizes="100vw"/>
       <img src="images/family-portrait-1600.jpg" srcset="images/family-portrait-800.jpg 800w, images/family-portrait-1600.jpg 1600w" sizes="100vw" alt="George and Christine Chicolo with their three daughters" width="1600" height="1066" loading="lazy" decoding="async"/>
     </picture>
-    <div class="family-banner-ov"></div>
-    <div class="family-banner-cap">
-      <p>The whole reason we do this. George, Christine, and the three daughters we&rsquo;re raising right here in Hillsdale.</p>
-    </div>
+  </div>
+  <div class="family-caption">
+    <p>The whole reason we do this. George, Christine, and the three daughters we&rsquo;re raising right here in Hillsdale.</p>
   </div>
 <div class="about-stats">
     <div class="as-item"><div class="as-num">2020</div><div class="as-label">Licensed &amp; All In</div><p class="as-text">George got his license after a conversation that changed everything. He went full time and never looked back.</p></div>
@@ -1297,6 +1345,25 @@ function showSearch(name,btn){
   document.getElementById('sp-'+name).classList.add('active');
   btn.classList.add('active');
 }
+
+// THROUGH THE YEARS
+(function(){
+  const dlg=document.getElementById('years-lightbox');
+  const pic=document.getElementById('years-lightbox-img');
+  const closeBtn=document.getElementById('years-close');
+  if(!dlg||!pic) return;
+  document.querySelectorAll('.years-item').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      const thumb=btn.querySelector('img');
+      pic.src=btn.getAttribute('data-src');
+      pic.alt=thumb?thumb.alt:'';
+      dlg.showModal();
+    });
+  });
+  if(closeBtn) closeBtn.addEventListener('click',function(){dlg.close();});
+  dlg.addEventListener('click',function(e){ if(e.target===dlg) dlg.close(); });
+  dlg.addEventListener('close',function(){ pic.removeAttribute('src'); });
+})();
 
 // CONTACT FORM + POPUP LEAD
 // Delivery URL lives in form-endpoint.js (window.CHICOLO_FORM_ENDPOINT).
