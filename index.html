@@ -18,12 +18,12 @@
 <meta property="og:image" content="https://www.thechicologroup.com/images/og.jpg"/>
 <meta property="og:image:width" content="1200"/>
 <meta property="og:image:height" content="630"/>
-<meta property="og:image:alt" content="Aerial view of a tree-lined suburban neighborhood"/>
+<meta property="og:image:alt" content="George and Christine Chicolo with their three daughters"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="The Chicolo Group | Hillsdale, Pascack Valley &amp; Bergen County"/>
 <meta name="twitter:description" content="Hillsdale, Pascack Valley, and Bergen County real estate with George and Christine Chicolo. Licensed in NJ and NY."/>
 <meta name="twitter:image" content="https://www.thechicologroup.com/images/og.jpg"/>
-<meta name="twitter:image:alt" content="Aerial view of a tree-lined suburban neighborhood"/>
+<meta name="twitter:image:alt" content="George and Christine Chicolo with their three daughters"/>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"RealEstateAgent","name":"The Chicolo Group","url":"https://www.thechicologroup.com","telephone":"9179161425","email":"hello@thechicologroup.com","address":{"@type":"PostalAddress","streetAddress":"395 Franklin Avenue","addressLocality":"Wyckoff","addressRegion":"NJ","postalCode":"07481","addressCountry":"US"},"areaServed":["Hillsdale","Bergen County","Pascack Valley","Woodcliff Lake","River Vale","Park Ridge","Emerson","Westwood","Washington Township","Montvale"]}
 </script>
@@ -190,8 +190,9 @@ img{max-width:100%;height:auto}
 /* ── ABOUT ── */
 #about{background:var(--white)}
 .about-hero{position:relative;height:65vh;min-height:480px;overflow:hidden;display:flex;align-items:flex-end}
-.about-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%}
-.about-hero-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.88) 0%,rgba(0,0,0,.3) 50%,rgba(0,0,0,.1) 100%)}
+.about-hero picture{display:contents}
+.about-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 32%}
+.about-hero-ov{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.58) 0%,rgba(0,0,0,.22) 34%,rgba(0,0,0,.05) 58%,rgba(0,0,0,.1) 100%),linear-gradient(to top,rgba(0,0,0,.5) 0%,rgba(0,0,0,.1) 40%,transparent 70%)}
 .about-hero-c{position:relative;z-index:2;padding:0 72px 56px;max-width:860px}
 .about-chapter{font-size:.6rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--tan);margin-bottom:12px}
 .about-hl{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3.5vw,3rem);font-weight:400;color:var(--white);line-height:1.1;margin-bottom:14px}
@@ -202,6 +203,7 @@ img{max-width:100%;height:auto}
 .doc-ch{display:grid;grid-template-columns:1fr 1fr;min-height:520px}
 .doc-ch.flip{direction:rtl}.doc-ch.flip>*{direction:ltr}
 .doc-img{position:relative;overflow:hidden;min-height:400px}
+.doc-img picture{position:absolute;inset:0;display:block}
 .doc-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s}
 .doc-img:hover img{transform:scale(1.04)}
 .doc-img-ov{position:absolute;inset:0;background:rgba(0,0,0,.12)}
@@ -382,6 +384,21 @@ footer{background:#060606;padding:56px 72px 32px}
 .fb a{color:rgba(255,255,255,.16);text-decoration:none;cursor:pointer}
 .fb a:hover{color:rgba(255,255,255,.4)}
 
+.family-banner{position:relative;aspect-ratio:3/2;overflow:hidden;background:#111}
+.family-banner picture{display:block;height:100%}
+.family-banner img{width:100%;height:100%;object-fit:cover;object-position:center 20%;display:block}
+.family-banner-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.78) 0%,rgba(0,0,0,.16) 46%,transparent 70%);pointer-events:none}
+.family-banner-cap{position:absolute;left:56px;right:56px;bottom:32px}
+.family-banner-cap p{font-family:'Playfair Display',serif;font-size:clamp(1.35rem,2.4vw,2rem);font-style:italic;font-weight:400;color:var(--white);line-height:1.4;max-width:640px}
+@media(min-width:900px){
+  .family-banner{aspect-ratio:2/1}
+  .family-banner img{object-position:center top}
+}
+.polaroid{display:block;width:min(360px,100%);margin:22px 0 8px;background:#f4f1eb;padding:10px 10px 26px;box-shadow:0 14px 32px rgba(0,0,0,.16);transform:rotate(-1.2deg)}
+.polaroid img{display:block;width:100%;height:auto}
+.meet-photo{margin:0 0 22px;max-width:320px;border:1px solid rgba(201,183,156,.4)}
+.meet-photo img{display:block;width:100%;height:auto}
+.doc-portrait img{object-position:center 15%}
 .local-intro{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;margin-bottom:56px}
 .local-photo{position:relative;height:420px;overflow:hidden;border-radius:2px}
 .local-photo img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
@@ -433,7 +450,9 @@ footer{background:#060606;padding:56px 72px 32px}
   .svc-grid{grid-template-columns:1fr}
   .local-grid{grid-template-columns:1fr}
   .pg{grid-template-columns:1fr;gap:24px}
-  .about-hero{height:55vh;min-height:380px}
+  .about-hero{height:78vh;min-height:560px}
+  .about-hero img{object-position:72% 28%}
+  .family-banner-cap{left:20px;right:20px;bottom:18px}
 }
 </style>
 </head>
@@ -612,7 +631,10 @@ footer{background:#060606;padding:56px 72px 32px}
 <!-- ABOUT — DOCUMENTARY -->
 <section id="about" aria-label="Our Story">
   <div class="about-hero">
-    <img src="images/story-header.webp" alt="George and Christine Chicolo smiling together on a carousel" width="1500" height="2000" loading="lazy" decoding="async"/>
+    <picture>
+      <source type="image/webp" srcset="images/couple-lawn-800.webp 800w, images/couple-lawn-1600.webp 1600w" sizes="100vw"/>
+      <img src="images/couple-lawn-1600.jpg" srcset="images/couple-lawn-800.jpg 800w, images/couple-lawn-1600.jpg 1600w" sizes="100vw" alt="George and Christine Chicolo, The Chicolo Group" width="1600" height="1268" loading="lazy" decoding="async"/>
+    </picture>
     <div class="about-hero-ov"></div>
     <div class="about-hero-c">
       <div class="about-chapter">Our Story &nbsp;&middot;&nbsp; The Chicolo Group</div>
@@ -628,6 +650,12 @@ footer{background:#060606;padding:56px 72px 32px}
       <div class="doc-ct">Chapter One &nbsp;&middot;&nbsp; Staten Island</div>
       <h3 class="doc-h">A prom. A proposal.<br><em>Eleven years apart.</em></h3>
       <p class="doc-p">George went to Monsignor Farrell. Christine went to St. Joseph by the Sea. Different schools, same orbit &mdash; we found each other through mutual friends, and George asked Christine to his senior prom.</p>
+      <figure class="polaroid">
+        <picture>
+          <source type="image/webp" srcset="images/prom-limo-360.webp 360w, images/prom-limo-720.webp 720w" sizes="360px"/>
+          <img src="images/prom-limo-720.jpg" srcset="images/prom-limo-360.jpg 360w, images/prom-limo-720.jpg 720w" sizes="360px" alt="George and Christine at their high school prom" width="720" height="1212" loading="lazy" decoding="async"/>
+        </picture>
+      </figure>
       <p class="doc-p">Eleven years later, he took her back to the exact same place and asked her to marry him.</p>
       <p class="doc-p"><strong>Intentional. Sentimental. We don&rsquo;t do things halfway.</strong></p>
     </div>
@@ -646,7 +674,10 @@ footer{background:#060606;padding:56px 72px 32px}
   </div>
 
   <div class="doc-ch">
-    <div class="doc-img"><img src="images/story-chapter-3.webp" alt="George and Christine Chicolo in sunglasses by the water at sunset" width="768" height="1024" loading="lazy" decoding="async"/><div class="doc-img-ov"></div></div>
+    <div class="doc-img doc-portrait"><picture>
+      <source type="image/webp" srcset="images/couple-hug-800.webp 800w, images/couple-hug-1600.webp 1600w" sizes="(min-width:960px) 50vw, 100vw"/>
+      <img src="images/couple-hug-1600.jpg" srcset="images/couple-hug-800.jpg 800w, images/couple-hug-1600.jpg 1600w" sizes="(min-width:960px) 50vw, 100vw" alt="George and Christine Chicolo, The Chicolo Group" width="1600" height="2132" loading="lazy" decoding="async"/>
+    </picture><div class="doc-img-ov"></div></div>
     <div class="doc-c">
       <div class="doc-num">03</div>
       <div class="doc-ct">Chapter Three &nbsp;&middot;&nbsp; The Decision</div>
@@ -668,7 +699,10 @@ footer{background:#060606;padding:56px 72px 32px}
   </div>
 
   <div class="doc-ch">
-    <div class="doc-img"><img src="images/story-chapter-5.webp" alt="George and Christine Chicolo standing together indoors" width="768" height="1024" loading="lazy" decoding="async"/><div class="doc-img-ov"></div></div>
+    <div class="doc-img doc-portrait"><picture>
+      <source type="image/webp" srcset="images/couple-closeup-800.webp 800w, images/couple-closeup-1600.webp 1600w" sizes="(min-width:960px) 50vw, 100vw"/>
+      <img src="images/couple-closeup-1600.jpg" srcset="images/couple-closeup-800.jpg 800w, images/couple-closeup-1600.jpg 1600w" sizes="(min-width:960px) 50vw, 100vw" alt="George and Christine Chicolo, The Chicolo Group" width="1600" height="2134" loading="lazy" decoding="async"/>
+    </picture><div class="doc-img-ov"></div></div>
     <div class="doc-c">
       <div class="doc-num">05</div>
       <div class="doc-ct">Chapter Five &nbsp;&middot;&nbsp; The Team</div>
@@ -680,13 +714,16 @@ footer{background:#060606;padding:56px 72px 32px}
     </div>
   </div>
 
-  <div style="position:relative;height:520px;overflow:hidden">
-  <img src="images/story-family-banner.webp" alt="Christine and George Chicolo smiling outdoors, close to the camera" width="768" height="1024" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:center 20%"/>
-  <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.82) 0%,rgba(0,0,0,.1) 70%,transparent 100%)"></div>
-  <div style="position:absolute;bottom:36px;left:56px;right:56px">
-    <p style="font-family:'Playfair Display',serif;font-size:clamp(1.4rem,2.5vw,2rem);font-style:italic;font-weight:400;color:var(--white);line-height:1.4;max-width:640px">The whole reason we do this. George, Christine, and the three daughters we&rsquo;re raising right here in Hillsdale.</p>
+  <div class="family-banner">
+    <picture>
+      <source type="image/webp" srcset="images/family-portrait-800.webp 800w, images/family-portrait-1600.webp 1600w" sizes="100vw"/>
+      <img src="images/family-portrait-1600.jpg" srcset="images/family-portrait-800.jpg 800w, images/family-portrait-1600.jpg 1600w" sizes="100vw" alt="George and Christine Chicolo with their three daughters" width="1600" height="1066" loading="lazy" decoding="async"/>
+    </picture>
+    <div class="family-banner-ov"></div>
+    <div class="family-banner-cap">
+      <p>The whole reason we do this. George, Christine, and the three daughters we&rsquo;re raising right here in Hillsdale.</p>
+    </div>
   </div>
-</div>
 <div class="about-stats">
     <div class="as-item"><div class="as-num">2020</div><div class="as-label">Licensed &amp; All In</div><p class="as-text">George got his license after a conversation that changed everything. He went full time and never looked back.</p></div>
     <div class="as-item"><div class="as-num">3</div><div class="as-label">Daughters Raised Here</div><p class="as-text">Hillsdale isn&rsquo;t a market to us. It&rsquo;s where our daughters go to school, play sports, and grow up.</p></div>
@@ -1037,6 +1074,12 @@ footer{background:#060606;padding:56px 72px 32px}
 <!-- CONTACT -->
 <section id="contact" aria-label="Contact">
   <div class="ci-intro">
+    <figure class="meet-photo">
+      <picture>
+        <source type="image/webp" srcset="images/couple-closeup-800.webp 800w, images/couple-closeup-1600.webp 1600w" sizes="320px"/>
+        <img src="images/couple-closeup-800.jpg" srcset="images/couple-closeup-800.jpg 800w, images/couple-closeup-1600.jpg 1600w" sizes="320px" alt="George and Christine Chicolo, The Chicolo Group" width="1600" height="2134" loading="lazy" decoding="async"/>
+      </picture>
+    </figure>
     <div class="eyl">Get In Touch</div>
     <h2 class="dhl">Let&rsquo;s start a<br><em>real conversation.</em></h2>
     <p class="bd" style="color:rgba(255,255,255,.4);margin:16px 0 26px">Not sure where to start? That&rsquo;s fine. Reach out and you hear back from George or Christine directly. No automated replies. Ever.</p>
